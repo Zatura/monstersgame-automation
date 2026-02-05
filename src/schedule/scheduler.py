@@ -1,6 +1,6 @@
-from .loops.loop_manager import LoopManager
-from .loops.loop import Loop
-from .stack import Stack
+from schedule.loops.loop_manager import LoopManager
+from schedule.loops.loop import Loop
+from schedule.stack import Stack
 
 
 class Scheduler(Stack):

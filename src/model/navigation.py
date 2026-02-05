@@ -1,5 +1,6 @@
 import logging
-from schedule.timer import sleep_randomized
+from src.schedule.timer import sleep_randomized
+from model.config import BASE_URL
 
 
 class Navigation:
@@ -7,7 +8,7 @@ class Navigation:
         self.driver = driver
 
     def hunt_page(self):
-        self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=raubzug")
+        self.driver.get(f"{BASE_URL}/index.php?ac=raubzug")
         logging.info('Navigate hunt page')
         sleep_randomized(2, 3)
 
@@ -17,22 +18,21 @@ class Navigation:
         sleep_randomized(3, 2)
 
     def status_page(self):
-        self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=status")
+        self.driver.get(f"{BASE_URL}/index.php?ac=status")
         logging.info('Navigate status page')
         sleep_randomized(1, 2)
 
     def training_page(self):
-        self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=training")
+        self.driver.get(f"{BASE_URL}/index.php?ac=training")
         logging.info('Navigate training page')
         sleep_randomized(0, 2)
 
     def potion_merchant_page(self):
-        self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=stadt&sac=warenhaendler&waren=items&"
-                        "prod_group=4")
+        self.driver.get(f"{BASE_URL}/index.php?ac=stadt&sac=warenhaendler&waren=items&prod_group=4")
         logging.info('Navigate potion merchant')
         sleep_randomized(0, 2)
 
     def graveyard_page(self):
-        self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=friedhof")
+        self.driver.get(f"{BASE_URL}/index.php?ac=friedhof")
         logging.info('Navigate graveyard')
         sleep_randomized(0, 2)
