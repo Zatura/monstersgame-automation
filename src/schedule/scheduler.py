@@ -1,6 +1,6 @@
-from schedule.loops.loop_manager import LoopManager
-from schedule.loops.loop import Loop
-from schedule.stack import Stack
+from src.schedule.loops.loop_manager import LoopManager
+from src.schedule.loops.loop import Loop
+from src.schedule.stack import Stack
 
 
 class Scheduler(Stack):
@@ -18,6 +18,5 @@ class Scheduler(Stack):
 
     def loop_check(self):
         position = self.loop_manager.check()
-        if position:
+        if position is not None:
             self._position = position
-

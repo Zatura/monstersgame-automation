@@ -26,7 +26,7 @@ class TestStack(TestCase):
         self.stack.push(lambda: None)
         self.assertEqual(len(self.stack._stack), 1)
 
-    def test_has_executed(self, mock):
+    def test_has_executed(self):
         mock = Mock()
         self.stack.push(lambda: mock.method())
         self.stack.execute()
