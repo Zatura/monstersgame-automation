@@ -14,7 +14,6 @@ class TestStack(TestCase):
         self.stack.push(lambda: None)
         self.stack.pop()
         self.assertEqual(len(self.stack._stack), 0)
-        help(self.setUp)
 
     def test_empty_after_double_pop(self):
         self.stack.push(lambda: None)
