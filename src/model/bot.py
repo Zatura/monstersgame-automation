@@ -7,7 +7,7 @@ from model.action import Action
 from model.character import Character
 from model.navigation import Navigation
 from model.storage import Storage
-from src.schedule.timer import sleep_randomized
+from schedule.timer import sleep_randomized
 from datetime import datetime, timezone
 import json
 import sys

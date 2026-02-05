@@ -1,4 +1,4 @@
-from src.schedule.loops.loop import Loop
+from .loop import Loop
 
 
 class CounterLoop(Loop):
