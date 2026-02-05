@@ -1,4 +1,4 @@
-from schedule.loops.loop import Loop
+from .loop import Loop
 
 
 class CounterLoop(Loop):
@@ -15,5 +15,4 @@ class CounterLoop(Loop):
         self.current_count += 1
 
     def reset_count(self):
-        if __name__ == '__main__':
-            self.current_count = self.start_count
+        self.current_count = self.start_count

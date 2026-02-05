@@ -1,4 +1,4 @@
-from schedule.loops.loop import Loop
+from .loop import Loop
 
 
 class LoopManager:

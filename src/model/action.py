@@ -5,6 +5,9 @@ import re
 from datetime import datetime, timezone
 from enum import Enum
 from selenium.common.exceptions import NoSuchElementException
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 from schedule.timer import sleep_randomized
 
 BOUNTIES = 'data/bounties.json'
@@ -24,22 +27,29 @@ class Action:
         self.__storage = storage
 
     def __input_username(self, username):
-        usr_input = self.driver.find_element_by_xpath('//*[@id="maincontent"]/form/div[2]/table/tbody/tr[2]/td[2]/'
-                                                      'table/tbody/tr[2]/td[2]/input')
+        usr_input = self.driver.find_element_by_css_selector(
+            "input[type='email'], input[name='email'], input[name='username']"
+        )
         usr_input.click()
         usr_input.send_keys(username)
 
     def __input_password(self, password):
-        pwd_input = self.driver.find_element_by_xpath('//*[@id="maincontent"]/form/div[2]/table/tbody/tr[2]/td[2]/'
-                                                      'table/tbody/tr[3]/td[2]/input')
+        pwd_input = self.driver.find_element_by_css_selector("input[type='password']")
         pwd_input.click()
         pwd_input.send_keys(password)
 
     def login(self, user, password):
         self.__input_username(user)
         self.__input_password(password)
-        self.driver.find_element_by_xpath('//*[@id="maincontent"]/form/div[2]/table/tbody/tr[2]/td[2]/table/'
-                                          'tbody/tr[4]/td/input').click()
+        self.driver.find_element_by_css_selector(
+            "button[type='submit'], input[type='submit']"
+        ).click()
+        WebDriverWait(self.driver, 20).until(
+            EC.url_contains("es1.monstersgame.moonid.net")
+        )
+        WebDriverWait(self.driver, 20).until(
+            EC.presence_of_element_located((By.ID, "maincontent"))
+        )
         logging.info('Login successful')
 
     def attack(self, enemy):

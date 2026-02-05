@@ -12,7 +12,7 @@ class Navigation:
         sleep_randomized(2, 3)
 
     def login_page(self):
-        self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=loginpage")
+        self.driver.get("https://moonid.net/account/login/?next=/api/account/connect/83/")
         logging.info('Navigate login page')
         sleep_randomized(3, 2)
 
