@@ -1,6 +1,6 @@
 import logging
 from src.schedule.timer import sleep_randomized
-from model.config import BASE_URL, LOGIN_URL
+from src.model.config import BASE_URL, LOGIN_URL
 
 
 class Navigation:
