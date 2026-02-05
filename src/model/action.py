@@ -5,7 +5,8 @@ import re
 from datetime import datetime, timezone
 from enum import Enum
 from selenium.common.exceptions import NoSuchElementException
-from schedule.timer import sleep_randomized
+from src.schedule.timer import sleep_randomized
+from model.config import BASE_URL
 
 BOUNTIES = 'data/bounties.json'
 
@@ -88,26 +89,26 @@ class Action:
         attribute = self.__get_attribute_to_train(character)
         try:
             if attribute == Attribute.STRENGTH:
-                self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=training&typ=staerke")
+                self.driver.get(f"{BASE_URL}/index.php?ac=training&typ=staerke")
             if attribute == Attribute.DEFENSE:
-                self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=training&typ=verteidigung")
+                self.driver.get(f"{BASE_URL}/index.php?ac=training&typ=verteidigung")
             if attribute == Attribute.AGILITY:
-                self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=training&typ=gewandtheit")
+                self.driver.get(f"{BASE_URL}/index.php?ac=training&typ=gewandtheit")
             if attribute == Attribute.RESISTANCE:
-                self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=training&typ=ausdauer")
+                self.driver.get(f"{BASE_URL}/index.php?ac=training&typ=ausdauer")
             if attribute == Attribute.ABILITY:
-                self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=training&typ=charisma")
+                self.driver.get(f"{BASE_URL}/index.php?ac=training&typ=charisma")
         except NoSuchElementException:
             logging.info("Couldn't train {}, NoSuchElementException".format(attribute))
 
     def buy_potion(self):
-        self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=stadt&sac=warenhaendler&action=buy&item_id=2&"
+        self.driver.get(f"{BASE_URL}/index.php?ac=stadt&sac=warenhaendler&action=buy&item_id=2&"
                         "prod_group=4&currency=gold&sc=")
         self.driver.find_element_by_xpath('//*[@id="trader_btn"]').click()
         sleep_randomized(1, 2)
 
     def use_potion(self):
-        self.driver.get("http://pt1.monstersgame.moonid.net/index.php?ac=status&useitem=2")
+        self.driver.get(f"{BASE_URL}/index.php?ac=status&useitem=2")
         sleep_randomized(1, 2)
 
     def work(self, hours):
