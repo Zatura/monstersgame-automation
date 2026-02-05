@@ -1,5 +1,5 @@
-from schedule.loops.loop import Loop
-from schedule import timer
+from .loop import Loop
+from .. import timer
 
 FOREVER = 9999999999
 

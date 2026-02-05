@@ -1,6 +1,6 @@
 from model.bot import Bot
-from src.schedule.loops.time_loop import TimeLoop
-from src.schedule.scheduler import Scheduler
+from schedule.loops.time_loop import TimeLoop
+from schedule.scheduler import Scheduler
 
 bot = Bot()
 scheduler = Scheduler()

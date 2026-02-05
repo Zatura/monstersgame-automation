@@ -1,5 +1,5 @@
 import logging
-from src.schedule.timer import sleep_randomized
+from schedule.timer import sleep_randomized
 from model.config import BASE_URL
 
 
