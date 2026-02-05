@@ -1,6 +1,6 @@
 import logging
 from src.schedule.timer import sleep_randomized
-from src.model.config import BASE_URL, LOGIN_URL
+from model.config import BASE_URL
 
 
 class Navigation:
@@ -13,7 +13,7 @@ class Navigation:
         sleep_randomized(2, 3)
 
     def login_page(self):
-        self.driver.get(LOGIN_URL)
+        self.driver.get("https://moonid.net/account/login/?next=/api/account/connect/83/")
         logging.info('Navigate login page')
         sleep_randomized(3, 2)
 
